@@ -164,6 +164,7 @@ make check     # go vet + go test
 make build     # bin/scheff-intake
 make parity    # regenerate the handler goldens (node + a scheffofstaff checkout)
 make image     # local image; make ship HOST=… streams one to a host
+make release   # amd64 + arm64 to ghcr.io (maintainers; needs docker login ghcr.io)
 ```
 
 ## Checks and CI
