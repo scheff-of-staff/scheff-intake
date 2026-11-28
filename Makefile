@@ -1,7 +1,7 @@
 VERSION ?= 0.1.3
 IMAGE   ?= ghcr.io/scheff-of-staff/scheff-intake
 
-.PHONY: build test vet check parity auth image ship pii-scan
+.PHONY: build test vet check parity auth image release ship pii-scan
 
 build:
 	go build -trimpath -ldflags="-X main.version=$(VERSION)" -o bin/scheff-intake ./cmd/scheff-intake
@@ -31,6 +31,11 @@ image:
 # set it once in the gitignored local.mk (`HOST = myserver`).
 PLATFORM ?= linux/amd64
 -include local.mk
+# Multi-arch image to the registry (needs `docker login ghcr.io`).
+release:
+	docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=$(VERSION) \
+		-t $(IMAGE):$(VERSION) -t $(IMAGE):latest --push .
+
 ship:
 	@test -n "$(HOST)" || { echo "set HOST: make ship HOST=<server>, or HOST = <server> in local.mk"; exit 2; }
 	docker buildx build --platform $(PLATFORM) --build-arg VERSION=$(VERSION) -t $(IMAGE):$(VERSION) --load .
