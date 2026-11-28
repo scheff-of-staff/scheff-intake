@@ -1,0 +1,676 @@
+[
+  {
+    "gmail": {
+      "id": "c-basic",
+      "threadId": "t-c-basic",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "Tomorrow at 9, ask about the leak under the sink &amp; the valve.",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 0
+        },
+        "headers": [
+          {
+            "name": "From",
+            "value": "Ann Example <ann@example.org>"
+          },
+          {
+            "name": "Subject",
+            "value": "Call the plumber"
+          },
+          {
+            "name": "Date",
+            "value": "Sat, 21 Nov 2026 09:00:00 +0000"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "c-basic",
+      "headers": [
+        {
+          "name": "From",
+          "value": "Ann Example <ann@example.org>"
+        },
+        {
+          "name": "Subject",
+          "value": "Call the plumber"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 21 Nov 2026 09:00:00 +0000"
+        }
+      ],
+      "snippet": "Tomorrow at 9, ask about the leak under the sink &amp; the valve.",
+      "text_plain": "",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "c-nosubject",
+      "threadId": "t-c-nosubject",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "Remember the library books.",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 0
+        },
+        "headers": [
+          {
+            "name": "From",
+            "value": "ann@example.org"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "c-nosubject",
+      "headers": [
+        {
+          "name": "From",
+          "value": "ann@example.org"
+        }
+      ],
+      "snippet": "Remember the library books.",
+      "text_plain": "",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "c-onlysnippet",
+      "threadId": "t-c-onlysnippet",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "  just a thought  ",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 0
+        },
+        "headers": []
+      }
+    },
+    "decoded": {
+      "id": "c-onlysnippet",
+      "headers": [],
+      "snippet": "  just a thought  ",
+      "text_plain": "",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "c-empty",
+      "threadId": "t-c-empty",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 0
+        },
+        "headers": [
+          {
+            "name": "Date",
+            "value": "Sat, 21 Nov 2026 09:00:00 +0000"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "c-empty",
+      "headers": [
+        {
+          "name": "Date",
+          "value": "Sat, 21 Nov 2026 09:00:00 +0000"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "c-case",
+      "threadId": "t-c-case",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "See attached.",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 0
+        },
+        "headers": [
+          {
+            "name": "from",
+            "value": "\"Bo, the Builder\" <bo@example.net>"
+          },
+          {
+            "name": "SUBJECT",
+            "value": "  Re: quote  "
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "c-case",
+      "headers": [
+        {
+          "name": "from",
+          "value": "\"Bo, the Builder\" <bo@example.net>"
+        },
+        {
+          "name": "SUBJECT",
+          "value": "  Re: quote  "
+        }
+      ],
+      "snippet": "See attached.",
+      "text_plain": "",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "c-long",
+      "threadId": "t-c-long",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. x🌱tail",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 0
+        },
+        "headers": [
+          {
+            "name": "From",
+            "value": "Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name <l@example.org>"
+          },
+          {
+            "name": "Subject",
+            "value": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS😀more"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "c-long",
+      "headers": [
+        {
+          "name": "From",
+          "value": "Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name Long Name <l@example.org>"
+        },
+        {
+          "name": "Subject",
+          "value": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS😀more"
+        }
+      ],
+      "snippet": "Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. Notes on the garden plan. x🌱tail",
+      "text_plain": "",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-plain",
+      "threadId": "t-r-plain",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "multipart/alternative",
+        "parts": [
+          {
+            "mimeType": "text/plain",
+            "body": {
+              "size": 202,
+              "data": "V2hhdCBkb2VzIGEgaG9tZSBiYXR0ZXJ5IHBheSBiYWNrIGluIGEgY29sZCBjbGltYXRlPwoKYnVkZ2V0OiAkMTIuNQpWYWxpZGF0ZTogbm8KClN0YXJ0IHdpdGggaHR0cHM6Ly9leGFtcGxlLm9yZy9hLCBodHRwczovL2V4YW1wbGUub3JnL2IpIGFuZCBodHRwczovL2V4YW1wbGUub3JnL2EuCkFsc28gKGh0dHBzOi8vZXhhbXBsZS5jb20veCx5P3E9MSkuCg"
+            }
+          },
+          {
+            "mimeType": "text/html",
+            "body": {
+              "size": 35,
+              "data": "PHA-aWdub3JlZCBiZWNhdXNlIHBsYWluIGV4aXN0czwvcD4"
+            }
+          }
+        ],
+        "headers": [
+          {
+            "name": "From",
+            "value": "Ann Example <ann@example.org>"
+          },
+          {
+            "name": "Subject",
+            "value": "Fwd: Re: [Deep] Home battery storage economics"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-plain",
+      "headers": [
+        {
+          "name": "From",
+          "value": "Ann Example <ann@example.org>"
+        },
+        {
+          "name": "Subject",
+          "value": "Fwd: Re: [Deep] Home battery storage economics"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "What does a home battery pay back in a cold climate?\n\nbudget: $12.5\nValidate: no\n\nStart with https://example.org/a, https://example.org/b) and https://example.org/a.\nAlso (https://example.com/x,y?q=1).\n",
+      "text_html": "<p>ignored because plain exists</p>"
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-html",
+      "threadId": "t-r-html",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "multipart/alternative",
+        "parts": [
+          {
+            "mimeType": "text/plain",
+            "body": {
+              "size": 0
+            }
+          },
+          {
+            "mimeType": "text/html",
+            "body": {
+              "size": 243,
+              "data": "PGh0bWw-PGhlYWQ-PHN0eWxlPnB7Y29sb3I6cmVkfTwvc3R5bGU-PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0PjwvaGVhZD48Ym9keT48cD5Db21wYXJlJm5ic3A7aGVhdCBwdW1wcyAmYW1wOyBmdXJuYWNlcy48L3A-PHA-QnVkZ2V0OiAyPC9wPjxhIGhyZWY9Imh0dHBzOi8vZXhhbXBsZS5vcmcvaHAiPmh0dHBzOi8vZXhhbXBsZS5vcmcvaHA8L2E-ICZsdDtiJmd0OyAmcXVvdDtxJnF1b3Q7ICYjMzk7czwvYm9keT48L2h0bWw-"
+            }
+          }
+        ],
+        "headers": [
+          {
+            "name": "From",
+            "value": "ann@example.org"
+          },
+          {
+            "name": "Subject",
+            "value": "[brief] Heat pumps"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-html",
+      "headers": [
+        {
+          "name": "From",
+          "value": "ann@example.org"
+        },
+        {
+          "name": "Subject",
+          "value": "[brief] Heat pumps"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "",
+      "text_html": "<html><head><style>p{color:red}</style><script>alert(1)</script></head><body><p>Compare&nbsp;heat pumps &amp; furnaces.</p><p>Budget: 2</p><a href=\"https://example.org/hp\">https://example.org/hp</a> &lt;b&gt; &quot;q&quot; &#39;s</body></html>"
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-nosubject",
+      "threadId": "t-r-nosubject",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 20,
+          "data": "U2hvcnQgcmVxdWVzdCBib2R5Lg"
+        },
+        "headers": [
+          {
+            "name": "From",
+            "value": "ann@example.org"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-nosubject",
+      "headers": [
+        {
+          "name": "From",
+          "value": "ann@example.org"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "Short request body.",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-badbudget",
+      "threadId": "t-r-badbudget",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 1,
+          "data": "ICBidWRnZXQ6IDUwMAp2YWxpZGF0aW9uOiBvZmYKV2hpY2ggaXMgYmV0dGVyIGZvciBzbWFsbCB0b29scz8"
+        },
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "RE: [STANDARD]  Rust vs Go for CLIs "
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-badbudget",
+      "headers": [
+        {
+          "name": "Subject",
+          "value": "RE: [STANDARD]  Rust vs Go for CLIs "
+        }
+      ],
+      "snippet": "",
+      "text_plain": "  budget: 500\nvalidation: off\nWhich is better for small tools?",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-zerobudget",
+      "threadId": "t-r-zerobudget",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 1,
+          "data": "YnVkZ2V0OiAwCktlZXAgZGVmYXVsdHMu"
+        },
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "Budget zero"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-zerobudget",
+      "headers": [
+        {
+          "name": "Subject",
+          "value": "Budget zero"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "budget: 0\nKeep defaults.",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-seeds",
+      "threadId": "t-r-seeds",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 1,
+          "data": "UmVhZCB0aGVzZToKaHR0cHM6Ly9leGFtcGxlLm9yZy9wYXBlci0wCmh0dHBzOi8vZXhhbXBsZS5vcmcvcGFwZXItMQpodHRwczovL2V4YW1wbGUub3JnL3BhcGVyLTIKaHR0cHM6Ly9leGFtcGxlLm9yZy9wYXBlci0zCmh0dHBzOi8vZXhhbXBsZS5vcmcvcGFwZXItNApodHRwczovL2V4YW1wbGUub3JnL3BhcGVyLTUKaHR0cHM6Ly9leGFtcGxlLm9yZy9wYXBlci02Cmh0dHBzOi8vZXhhbXBsZS5vcmcvcGFwZXItNwpodHRwczovL2V4YW1wbGUub3JnL3BhcGVyLTgKaHR0cHM6Ly9leGFtcGxlLm9yZy9wYXBlci05Cmh0dHBzOi8vZXhhbXBsZS5vcmcvcGFwZXItMTAKaHR0cHM6Ly9leGFtcGxlLm9yZy9wYXBlci0xMQpodHRwczovL2V4YW1wbGUub3JnL3BhcGVyLTEyCmh0dHBzOi8vZXhhbXBsZS5vcmcvcGFwZXItMTMKaHR0cHM6Ly9leGFtcGxlLm9yZy9wYXBlci0xNApodHRwczovL2V4YW1wbGUub3JnL3BhcGVyLTE1Cmh0dHBzOi8vZXhhbXBsZS5vcmcvcGFwZXItMTYKaHR0cHM6Ly9leGFtcGxlLm9yZy9wYXBlci0xNwpodHRwczovL2V4YW1wbGUub3JnL3BhcGVyLTE4Cmh0dHBzOi8vZXhhbXBsZS5vcmcvcGFwZXItMTkKaHR0cHM6Ly9leGFtcGxlLm9yZy9wYXBlci0yMApodHRwczovL2V4YW1wbGUub3JnL3BhcGVyLTIxCmh0dHBzOi8vZXhhbXBsZS5vcmcvcGFwZXItMjIKaHR0cHM6Ly9leGFtcGxlLm9yZy9wYXBlci0yMwpodHRwczovL2V4YW1wbGUub3JnL3BhcGVyLTI0"
+        },
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "Many seeds"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-seeds",
+      "headers": [
+        {
+          "name": "Subject",
+          "value": "Many seeds"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "Read these:\nhttps://example.org/paper-0\nhttps://example.org/paper-1\nhttps://example.org/paper-2\nhttps://example.org/paper-3\nhttps://example.org/paper-4\nhttps://example.org/paper-5\nhttps://example.org/paper-6\nhttps://example.org/paper-7\nhttps://example.org/paper-8\nhttps://example.org/paper-9\nhttps://example.org/paper-10\nhttps://example.org/paper-11\nhttps://example.org/paper-12\nhttps://example.org/paper-13\nhttps://example.org/paper-14\nhttps://example.org/paper-15\nhttps://example.org/paper-16\nhttps://example.org/paper-17\nhttps://example.org/paper-18\nhttps://example.org/paper-19\nhttps://example.org/paper-20\nhttps://example.org/paper-21\nhttps://example.org/paper-22\nhttps://example.org/paper-23\nhttps://example.org/paper-24",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-long",
+      "threadId": "t-r-long",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 1,
+          "data": "TG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiBMb29rIGludG8gdGhpcyBjYXJlZnVsbHkuIExvb2sgaW50byB0aGlzIGNhcmVmdWxseS4gTG9vayBpbnRvIHRoaXMgY2FyZWZ1bGx5LiDwn5OaIGVuZA"
+        },
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT😀x"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-long",
+      "headers": [
+        {
+          "name": "Subject",
+          "value": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT😀x"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. 📚 end",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-nested",
+      "threadId": "t-r-nested",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "multipart/mixed",
+        "parts": [
+          {
+            "mimeType": "multipart/alternative",
+            "parts": [
+              {
+                "mimeType": "text/html",
+                "body": {
+                  "size": 17,
+                  "data": "PGI-aHRtbCBmaXJzdDwvYj4"
+                }
+              },
+              {
+                "mimeType": "text/plain",
+                "body": {
+                  "size": 34,
+                  "data": "cGxhaW4gc2Vjb25kCmh0dHBzOi8vZXhhbXBsZS5vcmcvbg"
+                }
+              }
+            ]
+          },
+          {
+            "mimeType": "application/pdf",
+            "filename": "x.pdf",
+            "body": {
+              "attachmentId": "att1",
+              "size": 10
+            }
+          }
+        ],
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "Nested parts"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-nested",
+      "headers": [
+        {
+          "name": "Subject",
+          "value": "Nested parts"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "plain second\nhttps://example.org/n",
+      "text_html": "<b>html first</b>"
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-empty",
+      "threadId": "t-r-empty",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 0
+        },
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "[deep]"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-empty",
+      "headers": [
+        {
+          "name": "Subject",
+          "value": "[deep]"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-crlf",
+      "threadId": "t-r-crlf",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 1,
+          "data": "TGluZSBvbmUNCmJ1ZGdldDogNA0KdmFsaWRhdGU6IG9mZg0KDQpTZWUgaHR0cHM6Ly9leGFtcGxlLm9yZy9jLg0KTGFzdCBsaW5lDQo"
+        },
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "CRLF body"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-crlf",
+      "headers": [
+        {
+          "name": "Subject",
+          "value": "CRLF body"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "Line one\r\nbudget: 4\r\nvalidate: off\r\n\r\nSee https://example.org/c.\r\nLast line\r\n",
+      "text_html": ""
+    }
+  },
+  {
+    "gmail": {
+      "id": "r-seps",
+      "threadId": "t-r-seps",
+      "labelIds": [
+        "Label_1"
+      ],
+      "snippet": "",
+      "payload": {
+        "mimeType": "text/plain",
+        "body": {
+          "size": 1,
+          "data": "SW50cm_igKhidWRnZXQ6IDcgZG9sbGFyc-KAqVZhbGlkYXRpb246IG5vIHRoYW5rcw1PbGQgbWFjIGxpbmUKICBCdWRnZXQgOiAkIDkKZW5k"
+        },
+        "headers": [
+          {
+            "name": "Subject",
+            "value": "Line separators"
+          }
+        ]
+      }
+    },
+    "decoded": {
+      "id": "r-seps",
+      "headers": [
+        {
+          "name": "Subject",
+          "value": "Line separators"
+        }
+      ],
+      "snippet": "",
+      "text_plain": "Intro budget: 7 dollars Validation: no thanks\rOld mac line\n  Budget : $ 9\nend",
+      "text_html": ""
+    }
+  }
+]

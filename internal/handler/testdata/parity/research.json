@@ -1,0 +1,132 @@
+[
+  {
+    "id": "r-plain",
+    "title": "Home battery storage economics",
+    "request": "What does a home battery pay back in a cold climate?\n\n\nStart with https://example.org/a, https://example.org/b) and https://example.org/a.\nAlso (https://example.com/x,y?q=1).",
+    "level": "deep",
+    "budget_usd": 12.5,
+    "seeds": [
+      "https://example.org/a",
+      "https://example.org/b",
+      "https://example.com/xy?q=1"
+    ],
+    "validate": false
+  },
+  {
+    "id": "r-html",
+    "title": "Heat pumps",
+    "request": "Compare heat pumps & furnaces. Budget: 2 https://example.org/hp <b> \"q\" 's",
+    "level": "brief",
+    "budget_usd": 1,
+    "seeds": [
+      "https://example.org/hp"
+    ],
+    "validate": true
+  },
+  {
+    "id": "r-nosubject",
+    "title": "Research request",
+    "request": "Short request body.",
+    "level": "standard",
+    "budget_usd": 3,
+    "seeds": [],
+    "validate": true
+  },
+  {
+    "id": "r-badbudget",
+    "title": "Rust vs Go for CLIs",
+    "request": "Which is better for small tools?",
+    "level": "standard",
+    "budget_usd": 3,
+    "seeds": [],
+    "validate": false
+  },
+  {
+    "id": "r-zerobudget",
+    "title": "Budget zero",
+    "request": "Keep defaults.",
+    "level": "standard",
+    "budget_usd": 3,
+    "seeds": [],
+    "validate": true
+  },
+  {
+    "id": "r-seeds",
+    "title": "Many seeds",
+    "request": "Read these:\nhttps://example.org/paper-0\nhttps://example.org/paper-1\nhttps://example.org/paper-2\nhttps://example.org/paper-3\nhttps://example.org/paper-4\nhttps://example.org/paper-5\nhttps://example.org/paper-6\nhttps://example.org/paper-7\nhttps://example.org/paper-8\nhttps://example.org/paper-9\nhttps://example.org/paper-10\nhttps://example.org/paper-11\nhttps://example.org/paper-12\nhttps://example.org/paper-13\nhttps://example.org/paper-14\nhttps://example.org/paper-15\nhttps://example.org/paper-16\nhttps://example.org/paper-17\nhttps://example.org/paper-18\nhttps://example.org/paper-19\nhttps://example.org/paper-20\nhttps://example.org/paper-21\nhttps://example.org/paper-22\nhttps://example.org/paper-23\nhttps://example.org/paper-24",
+    "level": "standard",
+    "budget_usd": 3,
+    "seeds": [
+      "https://example.org/paper-0",
+      "https://example.org/paper-1",
+      "https://example.org/paper-2",
+      "https://example.org/paper-3",
+      "https://example.org/paper-4",
+      "https://example.org/paper-5",
+      "https://example.org/paper-6",
+      "https://example.org/paper-7",
+      "https://example.org/paper-8",
+      "https://example.org/paper-9",
+      "https://example.org/paper-10",
+      "https://example.org/paper-11",
+      "https://example.org/paper-12",
+      "https://example.org/paper-13",
+      "https://example.org/paper-14",
+      "https://example.org/paper-15",
+      "https://example.org/paper-16",
+      "https://example.org/paper-17",
+      "https://example.org/paper-18",
+      "https://example.org/paper-19"
+    ],
+    "validate": true
+  },
+  {
+    "id": "r-long",
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT😀",
+    "request": "Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this carefully. Look into this careful…",
+    "level": "standard",
+    "budget_usd": 3,
+    "seeds": [],
+    "validate": true
+  },
+  {
+    "id": "r-nested",
+    "title": "Nested parts",
+    "request": "plain second\nhttps://example.org/n",
+    "level": "standard",
+    "budget_usd": 3,
+    "seeds": [
+      "https://example.org/n"
+    ],
+    "validate": true
+  },
+  {
+    "id": "r-empty",
+    "title": "Research request",
+    "request": "",
+    "level": "deep",
+    "budget_usd": 8,
+    "seeds": [],
+    "validate": true
+  },
+  {
+    "id": "r-crlf",
+    "title": "CRLF body",
+    "request": "Line one\r\r\n\r\nSee https://example.org/c.\r\nLast line",
+    "level": "standard",
+    "budget_usd": 4,
+    "seeds": [
+      "https://example.org/c"
+    ],
+    "validate": false
+  },
+  {
+    "id": "r-seps",
+    "title": "Line separators",
+    "request": "Intro \rOld mac line\n  Budget : $ 9\nend",
+    "level": "standard",
+    "budget_usd": 7,
+    "seeds": [],
+    "validate": false
+  }
+]

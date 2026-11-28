@@ -1,0 +1,7 @@
+.git
+bin
+example
+*.env
+.env
+internal/handler/testdata
+client_secret*.json
