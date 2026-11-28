@@ -32,8 +32,14 @@ image:
 PLATFORM ?= linux/amd64
 -include local.mk
 # Multi-arch image to the registry (needs `docker login ghcr.io`).
+# ghcr reads the repo link and description of a multi-arch image from
+# its index, so they go there as annotations as well as image labels.
+SOURCE_URL ?= $(subst ghcr.io/,https://github.com/,$(IMAGE))
 release:
 	docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=$(VERSION) \
+		--annotation "index:org.opencontainers.image.source=$(SOURCE_URL)" \
+		--annotation "index:org.opencontainers.image.description=Inbound mail gateway for Scheff of Staff" \
+		--annotation "index:org.opencontainers.image.licenses=Apache-2.0" \
 		-t $(IMAGE):$(VERSION) -t $(IMAGE):latest --push .
 
 ship:
