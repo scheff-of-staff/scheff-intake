@@ -240,7 +240,10 @@ func (p *Poller) pollRoute(ctx context.Context, src Source, r route.Route, start
 		st.Errors = append(st.Errors, fmt.Sprintf("%s: list: %v", rk, err))
 		return nil
 	}
-	if starting {
+	// Every source that doesn't backfill keeps a start marker on each
+	// route (pruning never removes it), so its record can't be emptied
+	// and its next mail mistaken for a new source's backlog.
+	if !src.Backfill && !p.State.Seen(rk, state.StartMarker) {
 		if err := p.State.Mark(rk, state.StartMarker, "started", p.now()); err != nil {
 			return err
 		}

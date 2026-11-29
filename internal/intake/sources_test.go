@@ -146,3 +146,29 @@ func TestRunnerHandlersAcrossSources(t *testing.T) {
 		t.Fatalf("handlers = %v", got)
 	}
 }
+
+func TestNonBackfillSourceGetsMarkerEvenWithExistingRecord(t *testing.T) {
+	// A mailbox moved into a sources file keeps its old record (so it
+	// isn't "starting") but must still get start markers, or pruning
+	// could empty it and its next mail would be adopted, not delivered.
+	p, _, _, h, st := twoSources(t, true)
+	p.Sources[1].Backfill = false
+	if err := st.Mark("side/capture", "gmail:old", "delivered", t0.Add(-200*24*time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := p.Poll(context.Background(), nil); err != nil {
+		t.Fatal(err)
+	}
+	if !st.Seen("side/capture", state.StartMarker) {
+		t.Fatal("no start marker written for an existing non-backfill source")
+	}
+	if len(h.got) != 2 {
+		t.Fatalf("existing source's new mail should be delivered: %+v", h.got)
+	}
+	if _, err := st.Prune(120*24*time.Hour, t0.Add(400*24*time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	if !st.Has("side/capture") {
+		t.Fatal("pruning emptied the route despite the marker")
+	}
+}

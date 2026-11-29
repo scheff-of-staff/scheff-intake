@@ -145,7 +145,9 @@ mailbox, configured as above; that is the source named `default`.
   as before. `{"to": "+capture"}` matches mail delivered to the source's
   address with that plus-tag (`assistant+capture@example.org`), and a
   full address works too; no labels or filters needed in the mailbox.
-  Forwarded mail matches as well (`deliveredto:`).
+  It matches the address in To, Cc or Delivered-To, so mail sent to it
+  directly, copied to it, forwarded to it, or sent by the mailbox to
+  itself (which Gmail never "delivers") all count.
 - **A new source starts from now.** On its first poll, whatever is
   already in its windows is recorded without being delivered, so
   connecting a mailbox doesn't replay the last two weeks. Set
