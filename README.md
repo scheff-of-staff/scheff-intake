@@ -164,8 +164,16 @@ make check     # go vet + go test
 make build     # bin/scheff-intake
 make parity    # regenerate the handler goldens (node + a scheffofstaff checkout)
 make image     # local image; make ship HOST=… streams one to a host
-make release   # amd64 + arm64 to ghcr.io (maintainers; needs docker login ghcr.io)
+make release   # by hand (needs docker login ghcr.io); normally a pushed vX.Y.Z tag
 ```
+
+Releases come from GitHub Actions
+([`release.yml`](.github/workflows/release.yml)): bump `VERSION` in the
+Makefile through a pull request, then push a matching tag
+(`git tag vX.Y.Z && git push origin vX.Y.Z`). The workflow runs the
+checks, refuses a tag that doesn't match the Makefile, and pushes the
+version and `latest` for amd64 and arm64. `make release` still
+publishes by hand after `docker login ghcr.io`.
 
 ## Checks and CI
 
