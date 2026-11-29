@@ -38,8 +38,10 @@ type Route struct {
 func (r Route) Query() string {
 	days := int(r.Window.Hours() / 24)
 	if r.To != "" {
-		// deliveredto: also matches mail forwarded to the address.
-		return fmt.Sprintf(`deliveredto:%s newer_than:%dd`, r.To, days)
+		// Any of To, Cc or Delivered-To ({…} is Gmail's OR): mail an
+		// account sends to its own address has no Delivered-To header,
+		// and forwarded or Bcc'd mail has only that.
+		return fmt.Sprintf(`{to:%[1]s cc:%[1]s deliveredto:%[1]s} newer_than:%[2]dd`, r.To, days)
 	}
 	return fmt.Sprintf(`label:%s newer_than:%dd`, strings.ReplaceAll(r.Label, " ", "-"), days)
 }

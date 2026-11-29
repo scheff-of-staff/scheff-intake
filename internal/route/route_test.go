@@ -59,7 +59,10 @@ func TestQuerySpaces(t *testing.T) {
 
 func TestQueryForRecipientAddress(t *testing.T) {
 	r := Route{To: "assistant+capture@example.org", Handler: "capture", Window: 3 * 24 * time.Hour}
-	if q := r.Query(); q != "deliveredto:assistant+capture@example.org newer_than:3d" {
+	// Any of To, Cc or Delivered-To: mail an account sends to its own
+	// address (no Delivered-To header) must match, and so must forwarded
+	// or Bcc'd mail (Delivered-To only).
+	if q := r.Query(); q != "{to:assistant+capture@example.org cc:assistant+capture@example.org deliveredto:assistant+capture@example.org} newer_than:3d" {
 		t.Fatalf("query = %q", q)
 	}
 }
