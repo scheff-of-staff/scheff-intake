@@ -304,8 +304,8 @@ func TestPerRouteCounts(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := []RouteStats{
-		{Label: "Scheff/Capture", Handler: "capture", Listed: 3, New: 3, Delivered: 3},
-		{Label: "Scheff/Research", Handler: "research", Listed: 2, New: 2, Delivered: 1, Failed: 1},
+		{Source: DefaultSource, Route: "capture", Label: "Scheff/Capture", Handler: "capture", Listed: 3, New: 3, Delivered: 3},
+		{Source: DefaultSource, Route: "research", Label: "Scheff/Research", Handler: "research", Listed: 2, New: 2, Delivered: 1, Failed: 1},
 	}
 	if len(s.ByRoute) != 2 || s.ByRoute[0] != want[0] || s.ByRoute[1] != want[1] {
 		t.Fatalf("by route %+v", s.ByRoute)

@@ -56,3 +56,10 @@ func TestQuerySpaces(t *testing.T) {
 		t.Fatalf("query %q", q)
 	}
 }
+
+func TestQueryForRecipientAddress(t *testing.T) {
+	r := Route{To: "assistant+capture@example.org", Handler: "capture", Window: 3 * 24 * time.Hour}
+	if q := r.Query(); q != "deliveredto:assistant+capture@example.org newer_than:3d" {
+		t.Fatalf("query = %q", q)
+	}
+}

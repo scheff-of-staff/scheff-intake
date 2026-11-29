@@ -26,7 +26,8 @@ var (
 
 // Route sends messages carrying Label to Handler, looking back Window.
 type Route struct {
-	Label   string
+	Label   string // match a label; or
+	To      string // match mail delivered to this address (set by the sources file)
 	Handler string
 	Window  time.Duration
 }
@@ -35,7 +36,12 @@ type Route struct {
 // search box uses (and the n8n workflows used): the label unquoted,
 // spaces written as "-".
 func (r Route) Query() string {
-	return fmt.Sprintf(`label:%s newer_than:%dd`, strings.ReplaceAll(r.Label, " ", "-"), int(r.Window.Hours()/24))
+	days := int(r.Window.Hours() / 24)
+	if r.To != "" {
+		// deliveredto: also matches mail forwarded to the address.
+		return fmt.Sprintf(`deliveredto:%s newer_than:%dd`, r.To, days)
+	}
+	return fmt.Sprintf(`label:%s newer_than:%dd`, strings.ReplaceAll(r.Label, " ", "-"), days)
 }
 
 // Parse reads "label=handler[:Nd];…". Labels are unique.

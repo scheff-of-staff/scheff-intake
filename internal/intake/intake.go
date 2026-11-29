@@ -63,8 +63,28 @@ func IsRejected(err error) bool {
 // DefaultMaxPerPoll bounds one poll's work.
 const DefaultMaxPerPoll = 50
 
-// Poller runs one pass over every route.
+// DefaultSource names the single mailbox configured without a sources
+// file. Its route keys and message ids are unprefixed, as before
+// sources existed, so existing state and downstream records still match.
+const DefaultSource = "default"
+
+// Source is one place the poller reads, with its own transport and
+// routes.
+type Source struct {
+	Name      string
+	Transport Transport
+	Routes    []route.Route
+	// Backfill delivers what's in the windows on the source's first
+	// poll; otherwise a new source starts from now (its backlog is
+	// adopted).
+	Backfill bool
+}
+
+// Poller runs one pass over every source's routes.
 type Poller struct {
+	// Sources to read. When empty, Routes and Transport form the single
+	// default source (with Backfill, as before sources existed).
+	Sources    []Source
 	Routes     []route.Route
 	Transport  Transport
 	Handlers   map[string]Handler
@@ -91,7 +111,10 @@ type Stats struct {
 
 // RouteStats are one route's counts in a poll.
 type RouteStats struct {
-	Label     string `json:"label"`
+	Source    string `json:"source"`
+	Label     string `json:"label,omitempty"`
+	To        string `json:"-"` // an address: never in status output
+	Route     string `json:"route"`
 	Handler   string `json:"handler"`
 	Listed    int    `json:"listed"`
 	New       int    `json:"new"`
@@ -102,17 +125,41 @@ type RouteStats struct {
 	Capped    bool   `json:"capped"`
 }
 
+// sources returns the configured sources, or the legacy single source.
+func (p *Poller) sources() []Source {
+	if len(p.Sources) > 0 {
+		return p.Sources
+	}
+	return []Source{{Name: DefaultSource, Transport: p.Transport, Routes: p.Routes, Backfill: true}}
+}
+
+// routeKey names a route in the state record and in errors: the
+// handler for the default source, "<source>/<handler>" for others.
+func routeKey(source, handler string) string {
+	if source == DefaultSource {
+		return handler
+	}
+	return source + "/" + handler
+}
+
 // Validate checks the wiring before the first poll.
 func (p *Poller) Validate() error {
-	if p.Transport == nil {
-		return errors.New("intake: no transport configured")
-	}
 	if p.State == nil {
 		return errors.New("intake: no state store")
 	}
-	for _, r := range p.Routes {
-		if p.Handlers[r.Handler] == nil {
-			return fmt.Errorf("intake: route %q names unknown handler %q", r.Label, r.Handler)
+	names := map[string]bool{}
+	for _, src := range p.sources() {
+		if src.Transport == nil {
+			return fmt.Errorf("intake: source %q has no transport", src.Name)
+		}
+		if names[src.Name] {
+			return fmt.Errorf("intake: source name %q is used twice", src.Name)
+		}
+		names[src.Name] = true
+		for _, r := range src.Routes {
+			if p.Handlers[r.Handler] == nil {
+				return fmt.Errorf("intake: source %q has a route to unknown handler %q", src.Name, r.Handler)
+			}
 		}
 	}
 	return nil
@@ -151,77 +198,112 @@ func (p *Poller) Poll(ctx context.Context, adopt []string) (st Stats, err error)
 	if limit <= 0 {
 		limit = DefaultMaxPerPoll
 	}
-	fetched := map[string]*message.Message{}
 	work := 0
-	for _, r := range p.Routes {
-		st.Routes++
-		st.ByRoute = append(st.ByRoute, RouteStats{Label: r.Label, Handler: r.Handler})
-		rc := &st.ByRoute[len(st.ByRoute)-1]
-		if err := ctx.Err(); err != nil {
-			return st, err
-		}
-		ids, err := p.Transport.List(ctx, r.Query())
-		if err != nil {
-			if ctx.Err() != nil {
-				return st, ctx.Err()
+	for _, src := range p.sources() {
+		// A new source (nothing ever recorded on its routes) starts from
+		// now: this poll adopts its backlog, unless it asked to backfill.
+		starting := false
+		if !src.Backfill {
+			starting = true
+			for _, r := range src.Routes {
+				if p.State.Has(routeKey(src.Name, r.Handler)) {
+					starting = false
+				}
 			}
-			rc.Failed++
-			st.Errors = append(st.Errors, fmt.Sprintf("%s: list: %v", r.Handler, err))
-			continue
 		}
-		rc.Listed += len(ids)
+		fetched := map[string]*message.Message{}
+		for _, r := range src.Routes {
+			if err := p.pollRoute(ctx, src, r, starting, adopting, fetched, &work, limit, &st); err != nil {
+				return st, err
+			}
+		}
+	}
+	return st, nil
+}
+
+// pollRoute handles one route of one source.
+func (p *Poller) pollRoute(ctx context.Context, src Source, r route.Route, starting bool, adopting map[string]bool,
+	fetched map[string]*message.Message, work *int, limit int, st *Stats) error {
+	rk := routeKey(src.Name, r.Handler)
+	st.Routes++
+	st.ByRoute = append(st.ByRoute, RouteStats{Source: src.Name, Label: r.Label, To: r.To, Route: rk, Handler: r.Handler})
+	rc := &st.ByRoute[len(st.ByRoute)-1]
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	ids, err := src.Transport.List(ctx, r.Query())
+	if err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		rc.Failed++
+		st.Errors = append(st.Errors, fmt.Sprintf("%s: list: %v", rk, err))
+		return nil
+	}
+	if starting {
+		if err := p.State.Mark(rk, state.StartMarker, "started", p.now()); err != nil {
+			return err
+		}
+	}
+	rc.Listed += len(ids)
+	{
 		for _, id := range ids {
-			key := p.Transport.Name() + ":" + id
-			if p.State.Seen(r.Handler, key) {
+			key := src.Transport.Name() + ":" + id
+			if p.State.Seen(rk, key) {
 				continue
 			}
-			if work >= limit {
+			if *work >= limit {
 				st.Capped, rc.Capped = true, true
 				break
 			}
-			work++
+			*work++
 			rc.New++
 			if err := ctx.Err(); err != nil {
-				return st, err
+				return err
 			}
-			if adopting[r.Handler] {
-				if err := p.State.Mark(r.Handler, key, "adopted", p.now()); err != nil {
-					return st, err
+			if starting || adopting[r.Handler] {
+				if err := p.State.Mark(rk, key, "adopted", p.now()); err != nil {
+					return err
 				}
 				rc.Adopted++
 				continue
 			}
 			m, ok := fetched[id]
 			if !ok {
-				if m, err = p.Transport.Get(ctx, id); err != nil {
+				if m, err = src.Transport.Get(ctx, id); err != nil {
 					rc.Failed++
-					st.Errors = append(st.Errors, fmt.Sprintf("%s %s: fetch: %v", r.Handler, key, err))
+					st.Errors = append(st.Errors, fmt.Sprintf("%s %s: fetch: %v", rk, key, err))
 					continue
+				}
+				if src.Name != DefaultSource {
+					cm := *m
+					cm.ID, cm.Source = src.Name+":"+m.ID, src.Name
+					m = &cm
 				}
 				fetched[id] = m
 			}
 			if err := p.Handlers[r.Handler].Deliver(ctx, m); err != nil {
 				if ctx.Err() != nil {
-					return st, ctx.Err()
+					return ctx.Err()
 				}
-				st.Errors = append(st.Errors, fmt.Sprintf("%s %s: %v", r.Handler, key, err))
+				st.Errors = append(st.Errors, fmt.Sprintf("%s %s: %v", rk, key, err))
 				if !IsRejected(err) {
 					rc.Failed++
 					continue
 				}
-				if err := p.State.Mark(r.Handler, key, "rejected", p.now()); err != nil {
-					return st, err
+				if err := p.State.Mark(rk, key, "rejected", p.now()); err != nil {
+					return err
 				}
 				rc.Rejected++
 				continue
 			}
-			if err := p.State.Mark(r.Handler, key, "delivered", p.now()); err != nil {
-				return st, err
+			if err := p.State.Mark(rk, key, "delivered", p.now()); err != nil {
+				return err
 			}
 			rc.Delivered++
 		}
 	}
-	return st, nil
+	return nil
 }
 
 // Runner runs polls one at a time in the background.
@@ -258,10 +340,12 @@ type Status struct {
 func (r *Runner) Handlers() []string {
 	var out []string
 	seen := map[string]bool{}
-	for _, rt := range r.p.Routes {
-		if !seen[rt.Handler] {
-			seen[rt.Handler] = true
-			out = append(out, rt.Handler)
+	for _, src := range r.p.sources() {
+		for _, rt := range src.Routes {
+			if !seen[rt.Handler] {
+				seen[rt.Handler] = true
+				out = append(out, rt.Handler)
+			}
 		}
 	}
 	return out

@@ -23,6 +23,7 @@ import (
 	"github.com/scheff-of-staff/scheff-intake/internal/handler"
 	"github.com/scheff-of-staff/scheff-intake/internal/intake"
 	"github.com/scheff-of-staff/scheff-intake/internal/route"
+	"github.com/scheff-of-staff/scheff-intake/internal/source"
 	"github.com/scheff-of-staff/scheff-intake/internal/state"
 	"github.com/scheff-of-staff/scheff-intake/internal/web"
 )
@@ -59,17 +60,16 @@ type validator interface{ Validate() error }
 
 func serve() {
 	log.Printf("scheff-intake %s", version)
-	routes, err := route.Parse(env("INTAKE_ROUTES", defaultRoutes))
+	sources, err := loadSources(os.Getenv, os.ReadFile)
 	if err != nil {
 		log.Fatal(err)
+	}
+	for _, src := range sources {
+		// Names and counts only: never addresses.
+		log.Printf("source %s: %d routes, backfill=%t", src.Name, len(src.Routes), src.Backfill)
 	}
 	st, err := state.Open(env("INTAKE_STATE", "/data/state.json"))
 	if err != nil {
-		log.Fatal(err)
-	}
-	gm := &gmail.Client{ClientID: os.Getenv("INTAKE_GMAIL_CLIENT_ID"), ClientSecret: os.Getenv("INTAKE_GMAIL_CLIENT_SECRET"),
-		RefreshToken: os.Getenv("INTAKE_GMAIL_REFRESH_TOKEN")}
-	if err := gm.Validate(); err != nil {
 		log.Fatal(err)
 	}
 
@@ -94,9 +94,9 @@ func serve() {
 	add("newsletter", "INTAKE_NEWSLETTER_URL", "INTAKE_NEWSLETTER_TOKEN",
 		&handler.Newsletter{URL: os.Getenv("INTAKE_NEWSLETTER_URL"), Token: os.Getenv("INTAKE_NEWSLETTER_TOKEN")})
 
-	p := &intake.Poller{Routes: routes, Transport: gm, Handlers: handlers, State: st}
+	p := &intake.Poller{Sources: sources, Handlers: handlers, State: st}
 	if err := p.Validate(); err != nil {
-		log.Fatalf("%v (set its INTAKE_*_URL and token, or drop the route from INTAKE_ROUTES)", err)
+		log.Fatalf("%v (set its INTAKE_*_URL and token, or drop the route)", err)
 	}
 	timeout, err := time.ParseDuration(env("INTAKE_POLL_TIMEOUT", "15m"))
 	if err != nil || timeout <= 0 {
@@ -111,7 +111,7 @@ func serve() {
 	srv := &http.Server{Addr: addr, Handler: h, ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 30 * time.Second,
 		WriteTimeout: 30 * time.Second, IdleTimeout: 120 * time.Second}
 	go func() {
-		log.Printf("scheff-intake listening on %s (%d routes)", addr, len(routes))
+		log.Printf("scheff-intake listening on %s (%d sources)", addr, len(sources))
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Fatal(err)
 		}
@@ -140,6 +140,7 @@ func expandHome(p string) string {
 func runAuth(args []string) int {
 	fs := flag.NewFlagSet("auth", flag.ContinueOnError)
 	clientFile := fs.String("client", "", "the client JSON downloaded from Google Cloud Console (Desktop app)")
+	listen := fs.String("listen", "", "address for Google's redirect (default a random 127.0.0.1 port; in Docker use 0.0.0.0:8765 with -p 127.0.0.1:8765:8765)")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -159,7 +160,7 @@ func runAuth(args []string) int {
 		fmt.Fprintln(os.Stderr, "auth: pass -client <client JSON> or set INTAKE_GMAIL_CLIENT_ID and INTAKE_GMAIL_CLIENT_SECRET")
 		return 2
 	}
-	c := &gmail.Consent{ClientID: id, ClientSecret: secret, OnURL: func(u string) {
+	c := &gmail.Consent{ClientID: id, ClientSecret: secret, Listen: *listen, OnURL: func(u string) {
 		fmt.Fprintf(os.Stderr, "Open this URL in a browser on this machine, sign in, and allow read-only Gmail access:\n\n%s\n\nWaiting (5 minutes)…\n", u)
 	}}
 	rt, err := c.Run(context.Background())
@@ -175,4 +176,50 @@ func runAuth(args []string) int {
 	fmt.Fprintln(os.Stderr, "Consent OK (gmail.readonly; a test read worked). The refresh token is on stdout; store it as a secret, never in a file in the repo.")
 	fmt.Println(rt)
 	return 0
+}
+
+// loadSources builds the sources to poll: from the sources file named by
+// INTAKE_SOURCES_FILE, or, without one, the single default mailbox from
+// INTAKE_GMAIL_REFRESH_TOKEN and INTAKE_ROUTES (as before sources
+// existed). Every Gmail source shares the OAuth client in
+// INTAKE_GMAIL_CLIENT_ID / _CLIENT_SECRET. Errors name sources and
+// variables, never addresses or secret values.
+func loadSources(getenv func(string) string, readFile func(string) ([]byte, error)) ([]intake.Source, error) {
+	id, secret := getenv("INTAKE_GMAIL_CLIENT_ID"), getenv("INTAKE_GMAIL_CLIENT_SECRET")
+	path := getenv("INTAKE_SOURCES_FILE")
+	if path == "" {
+		spec := getenv("INTAKE_ROUTES")
+		if spec == "" {
+			spec = defaultRoutes
+		}
+		routes, err := route.Parse(spec)
+		if err != nil {
+			return nil, err
+		}
+		gm := &gmail.Client{ClientID: id, ClientSecret: secret, RefreshToken: getenv("INTAKE_GMAIL_REFRESH_TOKEN")}
+		if err := gm.Validate(); err != nil {
+			return nil, err
+		}
+		return []intake.Source{{Name: intake.DefaultSource, Transport: gm, Routes: routes, Backfill: true}}, nil
+	}
+	raw, err := readFile(path)
+	if err != nil {
+		return nil, errors.New("INTAKE_SOURCES_FILE: can't read the sources file")
+	}
+	specs, err := source.Parse(raw)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]intake.Source, 0, len(specs))
+	for _, sp := range specs {
+		gm := &gmail.Client{ClientID: id, ClientSecret: secret, RefreshToken: getenv(sp.RefreshTokenEnv)}
+		if gm.RefreshToken == "" {
+			return nil, fmt.Errorf("source %s: %s is empty (run auth for that mailbox and set it)", sp.Name, sp.RefreshTokenEnv)
+		}
+		if err := gm.Validate(); err != nil {
+			return nil, fmt.Errorf("source %s: %v", sp.Name, err)
+		}
+		out = append(out, intake.Source{Name: sp.Name, Transport: gm, Routes: sp.Routes, Backfill: sp.Backfill})
+	}
+	return out, nil
 }

@@ -52,6 +52,19 @@ func Open(path string) (*Store, error) {
 	return s, nil
 }
 
+// StartMarker is recorded on a route the first time a new source is
+// polled, so "start from now" happens once even if the window was empty.
+// Prune never removes it.
+const StartMarker = "_started"
+
+// Has reports whether anything was ever recorded on route.
+func (s *Store) Has(route string) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	_, ok := s.f.Seen[route]
+	return ok
+}
+
 // Seen reports whether key was handled on route.
 func (s *Store) Seen(route, key string) bool {
 	s.mu.Lock()
@@ -78,6 +91,9 @@ func (s *Store) Prune(maxAge time.Duration, now time.Time) (int, error) {
 	n := 0
 	for route, m := range s.f.Seen {
 		for k, e := range m {
+			if k == StartMarker {
+				continue // kept for good: losing it would re-adopt the route's window
+			}
 			if now.Sub(e.At) > maxAge {
 				delete(m, k)
 				n++
