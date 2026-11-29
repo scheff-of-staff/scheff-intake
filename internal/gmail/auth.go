@@ -28,6 +28,11 @@ type Consent struct {
 	Timeout                time.Duration // default 5 minutes
 	// OnURL shows the consent URL to the operator.
 	OnURL func(string)
+	// Listen is the address the redirect listener binds (default
+	// 127.0.0.1:0, a random loopback port). In a container, bind
+	// 0.0.0.0:<port> and publish it on the host's 127.0.0.1:<port>; the
+	// redirect Google is given is always http://127.0.0.1:<port>/.
+	Listen string
 }
 
 func randomString() (string, error) {
@@ -55,11 +60,15 @@ func (c *Consent) Run(ctx context.Context) (string, error) {
 		return "", err
 	}
 	sum := sha256.Sum256([]byte(verifier))
-	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	listen := c.Listen
+	if listen == "" {
+		listen = "127.0.0.1:0"
+	}
+	ln, err := net.Listen("tcp", listen)
 	if err != nil {
 		return "", err
 	}
-	redirect := "http://" + ln.Addr().String() + "/"
+	redirect := fmt.Sprintf("http://127.0.0.1:%d/", ln.Addr().(*net.TCPAddr).Port)
 
 	done := make(chan callback, 1)
 	srv := &http.Server{ReadHeaderTimeout: 10 * time.Second, Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

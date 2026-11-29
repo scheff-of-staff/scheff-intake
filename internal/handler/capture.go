@@ -50,7 +50,9 @@ func (c *Capture) Deliver(ctx context.Context, m *message.Message) error {
 	if c.HTTP == nil {
 		c.HTTP = newClient(90 * time.Second)
 	}
-	return post(ctx, c.HTTP, c.URL, http.Header{"X-Scheff-Token": {c.Token}}, map[string]string{
-		"text": text, "source": "capture-email", "source_email_id": m.ID,
-	})
+	body := map[string]string{"text": text, "source": "capture-email", "source_email_id": m.ID}
+	if m.Source != "" {
+		body["source_mailbox"] = m.Source
+	}
+	return post(ctx, c.HTTP, c.URL, http.Header{"X-Scheff-Token": {c.Token}}, body)
 }

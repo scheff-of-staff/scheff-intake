@@ -145,3 +145,15 @@ func TestClientFile(t *testing.T) {
 		t.Fatalf("web client accepted: %v", err)
 	}
 }
+
+func TestConsentListenAddressKeepsLoopbackRedirect(t *testing.T) {
+	f := newFakeConsent(t)
+	c := f.consent(t, "", nil)
+	c.Listen = "0.0.0.0:0"
+	if _, err := c.Run(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(f.gotForm.Get("redirect_uri"), "http://127.0.0.1:") {
+		t.Fatalf("redirect = %q", f.gotForm.Get("redirect_uri"))
+	}
+}

@@ -213,3 +213,25 @@ func TestConfigValidation(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+func TestSourceMailboxSentOnlyForNamedSources(t *testing.T) {
+	var got map[string]any
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = nil
+		_ = json.NewDecoder(r.Body).Decode(&got)
+	}))
+	defer srv.Close()
+	c := &Capture{URL: srv.URL, Token: "t"}
+	m := &message.Message{ID: "side:1", Source: "side", TextPlain: "note", Headers: []message.Header{{Name: "Subject", Value: "s"}}}
+	if err := c.Deliver(context.Background(), m); err != nil {
+		t.Fatal(err)
+	}
+	if got["source_mailbox"] != "side" {
+		t.Fatalf("capture payload = %v", got)
+	}
+	m.Source = ""
+	_ = c.Deliver(context.Background(), m)
+	if _, ok := got["source_mailbox"]; ok {
+		t.Fatal("default source sends source_mailbox")
+	}
+}

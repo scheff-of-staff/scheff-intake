@@ -96,13 +96,16 @@ the mailbox, with a single scope: `gmail.readonly`.
    "Testing", Google expires refresh tokens after 7 days; publish it to
    "In production" for a lasting token. Being unverified then only means
    a warning screen during your own consent.)
-2. On a machine with a browser, with Go installed:
+2. On a machine with a browser, with Docker (no Go needed):
 
    ```
-   make auth CLIENT=~/Downloads/client_secret_….json
+   docker run --rm -it -p 127.0.0.1:8765:8765 \
+     -v ~/Downloads/client_secret_….json:/client.json:ro \
+     ghcr.io/scheff-of-staff/scheff-intake:0.2.0 auth -client /client.json -listen 0.0.0.0:8765
    ```
 
-   Open the printed URL, sign in, allow. Intake listens on 127.0.0.1 for
+   Or, in this repo with Go installed: `make auth CLIENT=~/Downloads/client_secret_….json`.
+   Open the printed URL, sign in **as the mailbox you're connecting**, allow. Intake listens on 127.0.0.1 for
    Google's redirect (PKCE and a random state guard it), exchanges the
    code, refuses any grant broader than `gmail.readonly`, does one test
    read, and prints the refresh token on stdout (nothing else goes
@@ -112,7 +115,47 @@ the mailbox, with a single scope: `gmail.readonly`.
    outside any repo.
 
 If Google later answers `invalid_grant` (revoked, expired, password
-change), polls fail with a message saying so: run `make auth` again.
+change), polls fail with a message saying so: run auth again for that
+mailbox.
+
+## Several mailboxes
+
+Intake can read any number of Gmail mailboxes ("sources"), each with its
+own routes, sharing one OAuth client. Without a sources file it reads one
+mailbox, configured as above; that is the source named `default`.
+
+1. **Connect each mailbox once** with the auth step above, signing in as
+   that mailbox. The same OAuth client serves all of them; only the
+   refresh token differs. (While the client is in "Testing", add each
+   mailbox as a test user, or publish it.)
+2. **Describe the sources** in a JSON file
+   ([sources.example.json](sources.example.json)) and point
+   `INTAKE_SOURCES_FILE` at it. Secrets never go in the file: each source
+   names the environment variable holding its refresh token, which must
+   start with `INTAKE_`.
+3. **Set each source's refresh token** in that variable, and restart.
+
+```json
+{"name": "assistant", "transport": "gmail", "address": "assistant@example.org",
+ "refresh_token_env": "INTAKE_ASSISTANT_GMAIL_REFRESH_TOKEN",
+ "routes": [{"to": "+capture", "handler": "capture", "window": "7d"}]}
+```
+
+- **Routes by label or by address.** `{"label": "Scheff/Capture"}` works
+  as before. `{"to": "+capture"}` matches mail delivered to the source's
+  address with that plus-tag (`assistant+capture@example.org`), and a
+  full address works too; no labels or filters needed in the mailbox.
+  Forwarded mail matches as well (`deliveredto:`).
+- **A new source starts from now.** On its first poll, whatever is
+  already in its windows is recorded without being delivered, so
+  connecting a mailbox doesn't replay the last two weeks. Set
+  `"backfill": true` on a source to deliver the window instead.
+- **Keep your existing mailbox as `default`.** Naming it `default` in
+  the sources file keeps its record and message ids exactly as before,
+  so nothing is delivered twice. Other sources' ids are
+  `<source>:<id>`, and their deliveries carry `source_mailbox`.
+- **One failing source doesn't stop the others.** Its errors appear in
+  the poll's errors and `/api/v1/status`, named by source.
 
 ## Configuration
 
@@ -123,7 +166,8 @@ Environment only; see [config.example.env](config.example.env).
 | `INTAKE_LISTEN` | `127.0.0.1:8447` (`:8447` in the image) | API address |
 | `INTAKE_API_TOKEN` | (required) | bearer token for `/api/v1/`, 16+ characters |
 | `INTAKE_STATE` | `/data/state.json` | processed-message record |
-| `INTAKE_ROUTES` | capture 7d, research 14d, newsletter 14d | dispatch table |
+| `INTAKE_ROUTES` | capture 7d, research 14d, newsletter 14d | dispatch table (one mailbox) |
+| `INTAKE_SOURCES_FILE` | | several mailboxes (replaces `INTAKE_ROUTES` and `INTAKE_GMAIL_REFRESH_TOKEN`) |
 | `INTAKE_GMAIL_CLIENT_ID`, `_CLIENT_SECRET`, `_REFRESH_TOKEN` | (required) | Gmail credentials |
 | `INTAKE_CAPTURE_URL`, `_TOKEN` | | capture webhook |
 | `INTAKE_RESEARCH_URL`, `_TOKEN` | | research-create webhook |

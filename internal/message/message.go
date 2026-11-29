@@ -14,7 +14,8 @@ type Header struct{ Name, Value string }
 
 // Message is one inbound message.
 type Message struct {
-	ID        string   // transport-local id
+	ID        string   // transport-local id; "<source>:<id>" for a named source
+	Source    string   // the source's name; "" for the default source
 	ThreadID  string   // transport-local thread id, if any
 	Labels    []string // transport label ids
 	Headers   []Header

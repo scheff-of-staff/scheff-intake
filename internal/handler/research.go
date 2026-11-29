@@ -49,6 +49,7 @@ type ResearchRequest struct {
 	Source          string `json:"source,omitempty"`
 	SourceEmailID   string `json:"source_email_id,omitempty"`
 	SourceEmailFrom string `json:"source_email_from,omitempty"`
+	SourceMailbox   string `json:"source_mailbox,omitempty"` // a named source; empty for the default
 }
 
 const (
@@ -161,5 +162,6 @@ func (r *Research) Deliver(ctx context.Context, m *message.Message) error {
 	}
 	req := ParseResearch(m)
 	req.Source, req.SourceEmailID, req.SourceEmailFrom = "email", m.ID, m.Header("From")
+	req.SourceMailbox = m.Source
 	return post(ctx, r.HTTP, r.URL, http.Header{"X-Scheff-Token": {r.Token}}, req)
 }

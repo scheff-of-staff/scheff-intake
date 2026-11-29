@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "name": "default",
+      "transport": "gmail",
+      "refresh_token_env": "INTAKE_GMAIL_REFRESH_TOKEN",
+      "routes": [
+        {"label": "Scheff/Capture", "handler": "capture", "window": "7d"},
+        {"label": "Scheff/Research", "handler": "research", "window": "14d"},
+        {"label": "Scheff/Reading", "handler": "newsletter", "window": "14d"}
+      ]
+    },
+    {
+      "name": "assistant",
+      "transport": "gmail",
+      "address": "assistant@example.org",
+      "refresh_token_env": "INTAKE_ASSISTANT_GMAIL_REFRESH_TOKEN",
+      "routes": [
+        {"to": "+capture", "handler": "capture", "window": "7d"},
+        {"to": "+research", "handler": "research", "window": "14d"}
+      ]
+    }
+  ]
+}
