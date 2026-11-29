@@ -172,3 +172,43 @@ func TestNonBackfillSourceGetsMarkerEvenWithExistingRecord(t *testing.T) {
 		t.Fatal("pruning emptied the route despite the marker")
 	}
 }
+
+func TestCheckCountsWithoutChangingAnything(t *testing.T) {
+	p, personal, _, h, st := twoSources(t, true)
+	// p1 already handled on the default source; s1 not yet on side.
+	if err := st.Mark("capture", "gmail:p1", "delivered", t0); err != nil {
+		t.Fatal(err)
+	}
+	before := st.Count()
+	rows := p.Check(context.Background())
+	if len(rows) != 2 {
+		t.Fatalf("rows = %+v", rows)
+	}
+	if rows[0].Source != "default" || rows[0].Route != "capture" || rows[0].Matching != 1 || rows[0].Unhandled != 0 || rows[0].Err != "" {
+		t.Fatalf("default row = %+v", rows[0])
+	}
+	if rows[1].Source != "side" || rows[1].Route != "side/capture" || rows[1].Matching != 1 || rows[1].Unhandled != 1 || rows[1].Kind != "address" {
+		t.Fatalf("side row = %+v", rows[1])
+	}
+	if st.Count() != before || len(h.got) != 0 || personal.gets != 0 {
+		t.Fatal("check recorded, delivered or fetched something")
+	}
+	personal.listErr = errors.New("invalid_grant")
+	rows = p.Check(context.Background())
+	if rows[0].Err == "" || rows[1].Err != "" {
+		t.Fatalf("errors = %q / %q", rows[0].Err, rows[1].Err)
+	}
+}
+
+func TestCheckReportHasNoAddresses(t *testing.T) {
+	p, _, _, _, _ := twoSources(t, true)
+	out := FormatCheck(p.Check(context.Background()))
+	if strings.Contains(out, "@") {
+		t.Fatalf("report shows an address:\n%s", out)
+	}
+	for _, want := range []string{"default", "capture", "side/capture", "1 matching", "1 not yet handled", "label Scheff/Capture", "address route"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("report missing %q:\n%s", want, out)
+		}
+	}
+}
