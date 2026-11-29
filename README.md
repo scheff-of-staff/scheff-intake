@@ -159,6 +159,23 @@ mailbox, configured as above; that is the source named `default`.
 - **One failing source doesn't stop the others.** Its errors appear in
   the poll's errors and `/api/v1/status`, named by source.
 
+**Mail isn't showing up?** `scheff-intake check` runs every route's
+search once and prints, per mailbox and route, how many messages match
+and how many of those intake hasn't handled yet: counts only, never
+content or addresses, and nothing is fetched, delivered or recorded.
+Run it where intake runs, with the same environment (in a Scheff
+deployment, `make intake-check` on the server). `0 matching` means the
+search finds nothing (wrong address or label, or the mail is older than
+the window); `matching` but `0 not yet handled` means it was already
+delivered, adopted or rejected.
+
+```
+default
+  capture → capture          (label Scheff/Capture, 7d)   0 matching, 0 not yet handled
+assistant
+  assistant/capture → capture (address route, 7d)          1 matching, 1 not yet handled
+```
+
 ## Configuration
 
 Environment only; see [config.example.env](config.example.env).

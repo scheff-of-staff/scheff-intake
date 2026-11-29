@@ -44,12 +44,14 @@ func main() {
 		switch os.Args[1] {
 		case "auth":
 			os.Exit(runAuth(os.Args[2:]))
+		case "check":
+			os.Exit(runCheck())
 		case "serve":
 		case "version", "-version", "--version":
 			fmt.Println(version)
 			return
 		default:
-			fmt.Fprintf(os.Stderr, "usage: scheff-intake [serve|auth|version]\n")
+			fmt.Fprintf(os.Stderr, "usage: scheff-intake [serve|auth|check|version]\n")
 			os.Exit(2)
 		}
 	}
@@ -222,4 +224,31 @@ func loadSources(getenv func(string) string, readFile func(string) ([]byte, erro
 		out = append(out, intake.Source{Name: sp.Name, Transport: gm, Routes: sp.Routes, Backfill: sp.Backfill})
 	}
 	return out, nil
+}
+
+// runCheck runs every route's search once and prints what it finds
+// (counts only), without fetching, delivering or recording anything.
+// Run it where intake runs, with the same environment (in a Scheff
+// deployment: make intake-check). Exits 1 if any route's search failed.
+func runCheck() int {
+	sources, err := loadSources(os.Getenv, os.ReadFile)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return 1
+	}
+	st, err := state.Open(env("INTAKE_STATE", "/data/state.json"))
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return 1
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	rows := (&intake.Poller{Sources: sources, State: st}).Check(ctx)
+	fmt.Print(intake.FormatCheck(rows))
+	for _, r := range rows {
+		if r.Err != "" {
+			return 1
+		}
+	}
+	return 0
 }

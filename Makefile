@@ -1,4 +1,4 @@
-VERSION ?= 0.2.1
+VERSION ?= 0.2.2
 IMAGE   ?= ghcr.io/scheff-of-staff/scheff-intake
 
 .PHONY: build test vet check parity auth image release ship pii-scan
