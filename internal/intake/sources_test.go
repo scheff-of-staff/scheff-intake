@@ -212,3 +212,54 @@ func TestCheckReportHasNoAddresses(t *testing.T) {
 		}
 	}
 }
+
+// The window and count columns line up however long a route's name is
+// (2026-11-29: "scheff/research → research" pushed its row out of line).
+func TestCheckColumnsLineUp(t *testing.T) {
+	rows := []CheckRow{
+		{Source: "default", Route: "capture", Handler: "capture", Kind: "label", Label: "Scheff/Capture", WindowDay: 7},
+		{Source: "default", Route: "newsletter", Handler: "newsletter", Kind: "label", Label: "Scheff/Reading", WindowDay: 14, Matching: 3, Unhandled: 1},
+		{Source: "side-project", Route: "side-project/research", Handler: "research", Kind: "address", WindowDay: 14, Matching: 12},
+		{Source: "side-project", Route: "side-project/capture", Handler: "capture", Kind: "address", WindowDay: 7, Err: "list: HTTP 401"},
+	}
+	out := FormatCheck(rows)
+	// Rune offsets where the window column ("(") and the result column
+	// (the first non-space after ")") start.
+	columns := func(line string) (window, result int) {
+		r := []rune(line)
+		window, result = -1, -1
+		for i, c := range r {
+			if c == '(' && window < 0 {
+				window = i
+			}
+			if c == ')' {
+				j := i + 1
+				for j < len(r) && r[j] == ' ' {
+					j++
+				}
+				result = j
+				break
+			}
+		}
+		return window, result
+	}
+	var lines []string
+	for _, line := range strings.Split(strings.TrimRight(out, "\n"), "\n") {
+		if strings.HasPrefix(line, "  ") { // not a source header
+			lines = append(lines, line)
+		}
+	}
+	if len(lines) != len(rows) {
+		t.Fatalf("want %d route lines, got %d:\n%s", len(rows), len(lines), out)
+	}
+	w0, r0 := columns(lines[0])
+	for i, line := range lines {
+		w, r := columns(line)
+		if w != w0 || r != r0 {
+			t.Errorf("line %d: columns at %d/%d, first line at %d/%d:\n%s", i+1, w, r, w0, r0, out)
+		}
+	}
+	if !strings.Contains(out, "12 matching, 0 not yet handled") || !strings.Contains(out, "✗ list: HTTP 401") {
+		t.Errorf("results missing:\n%s", out)
+	}
+}
