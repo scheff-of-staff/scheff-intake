@@ -171,9 +171,9 @@ delivered, adopted or rejected.
 
 ```
 default
-  capture → capture          (label Scheff/Capture, 7d)   0 matching, 0 not yet handled
+  capture → capture            (label Scheff/Capture, 7d)  0 matching, 0 not yet handled
 assistant
-  assistant/capture → capture (address route, 7d)          1 matching, 1 not yet handled
+  assistant/capture → capture  (address route, 7d)         1 matching, 1 not yet handled
 ```
 
 ## Configuration

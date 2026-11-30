@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 // CheckRow is what one route's search finds right now.
@@ -53,20 +54,30 @@ func (p *Poller) Check(ctx context.Context) []CheckRow {
 }
 
 // FormatCheck renders Check's rows for a terminal: names and counts
-// only, never addresses or content.
+// only, never addresses or content. Each column is as wide as its
+// longest entry, so long route names don't push their row out of line.
 func FormatCheck(rows []CheckRow) string {
-	var b strings.Builder
-	source := ""
-	for _, r := range rows {
-		if r.Source != source {
-			source = r.Source
-			fmt.Fprintf(&b, "%s\n", source)
-		}
+	names := make([]string, len(rows))
+	windows := make([]string, len(rows))
+	nameW, windowW := 0, 0
+	for i, r := range rows {
 		what := "address route"
 		if r.Kind == "label" {
 			what = "label " + r.Label
 		}
-		fmt.Fprintf(&b, "  %-24s %-28s ", r.Route+" → "+r.Handler, "("+what+fmt.Sprintf(", %dd)", r.WindowDay))
+		names[i] = r.Route + " → " + r.Handler
+		windows[i] = fmt.Sprintf("(%s, %dd)", what, r.WindowDay)
+		nameW = max(nameW, utf8.RuneCountInString(names[i]))
+		windowW = max(windowW, utf8.RuneCountInString(windows[i]))
+	}
+	var b strings.Builder
+	source := ""
+	for i, r := range rows {
+		if r.Source != source {
+			source = r.Source
+			fmt.Fprintf(&b, "%s\n", source)
+		}
+		fmt.Fprintf(&b, "  %s  %s  ", pad(names[i], nameW), pad(windows[i], windowW))
 		if r.Err != "" {
 			fmt.Fprintf(&b, "✗ %s\n", r.Err)
 			continue
@@ -74,4 +85,12 @@ func FormatCheck(rows []CheckRow) string {
 		fmt.Fprintf(&b, "%d matching, %d not yet handled\n", r.Matching, r.Unhandled)
 	}
 	return b.String()
+}
+
+// pad right-pads s with spaces to width runes.
+func pad(s string, width int) string {
+	if n := utf8.RuneCountInString(s); n < width {
+		return s + strings.Repeat(" ", width-n)
+	}
+	return s
 }
