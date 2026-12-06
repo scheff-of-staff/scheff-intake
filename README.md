@@ -132,7 +132,9 @@ mailbox, configured as above; that is the source named `default`.
    ([sources.example.json](sources.example.json)) and point
    `INTAKE_SOURCES_FILE` at it. Secrets never go in the file: each source
    names the environment variable holding its refresh token, which must
-   start with `INTAKE_`.
+   start with `INTAKE_`. With the Scheff of Staff hub, name it
+   `INTAKE_<NAME>_REFRESH_TOKEN`: the only per-mailbox name its secrets
+   store accepts (on the server, `make secrets-set NAME=…`).
 3. **Set each source's refresh token** in that variable, and restart.
 
 ```json
